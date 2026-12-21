@@ -2,6 +2,11 @@
 
 All notable changes to `k-doc-sax` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- Added `event_data`, `count_events`, and `collect_text` to `doc_sax`.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

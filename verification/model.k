@@ -16,4 +16,7 @@ fn main() {
         if valid && ok { for e, i in out { let d = if i <= depth { i } else if !empty && i == depth + 1 { depth } else { out.len - 1 - i }; let kind = if i <= depth { 1 } else if i >= out.len - 1 - depth { 2 } else { 3 }; if e.kind != kind || e.depth != d || e.lo != i + 1 || e.hi != i + 2 { ok = false; } } }
         law(k, valid, rc == 0, ok); k += 1;
     } } } }
+    var txt = str(""); var off2 = 0;
+    let crc = doc_sax::collect_text("<r><a>hi</a><b>&amp;</b></r>", 4, txt, off2);
+    law(k, true, crc == 0, txt == "hi&" && doc_sax::count_events("<r><a>hi</a><b>&amp;</b></r>", 4) == 8);
 }

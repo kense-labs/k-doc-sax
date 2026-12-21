@@ -14,3 +14,24 @@ fn dispatch_events(s: const u8[:], limit: i64, out: Event[>..]&, data: u8[>..]&,
     }
     return 0;
 }
+
+inline fn event_data(e: const Event&, data: const u8[:]) -> const u8[:] {
+    if e.lo < 0 || e.hi < e.lo || e.hi > data.len { return ""; }
+    return data[e.lo..e.hi];
+}
+
+fn count_events(s: const u8[:], limit: i64) -> i64 {
+    var nodes: markup::Node[>..] = []; var attrs: markup::Attr[>..] = []; var events: markup::Event[>..] = []; var buf = str("");
+    var off: i64 = 0;
+    if markup::parse(s, limit, nodes, attrs, events, buf, off) != 0 { return -1; }
+    return events.len;
+}
+
+fn collect_text(s: const u8[:], limit: i64, out: u8[>..]&, offset: i64&) -> i64 {
+    var nodes: markup::Node[>..] = []; var attrs: markup::Attr[>..] = []; var events: markup::Event[>..] = []; var buf = str("");
+    let rc = markup::parse(s, limit, nodes, attrs, events, buf, offset); if rc != 0 { return rc; }
+    for e in events {
+        if e.kind == 3 { out.append(buf[e.lo..e.hi]); }
+    }
+    return 0;
+}
