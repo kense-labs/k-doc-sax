@@ -2,7 +2,7 @@ namespace doc_sax;
 import std;
 import .internal.markup;
 struct Event { kind: i64, depth: i64, start: i64, stop: i64, lo: i64, hi: i64 }
-fn sax_diagnostic(rc: i64) -> const u8[:] { return markup::message(rc); }
+inline fn sax_diagnostic(rc: i64) -> const u8[:] { return markup::message(rc); }
 // kind 1 start, 2 end, 3 text. lo..hi selects the element name or decoded text.
 fn dispatch_events(s: const u8[:], limit: i64, out: Event[>..]&, data: u8[>..]&, offset: i64&) -> i64 {
     var nodes: markup::Node[>..] = []; var attrs: markup::Attr[>..] = []; var events: markup::Event[>..] = []; var buf = str("");
