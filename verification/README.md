@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `d9306e3021bd930dd4930800c24d807b43366cf1`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `57aab8faac7e582189a72621d66eb7b318369c4a`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为对单根 UTF-8 文档先验证，再依次追加开始、结束、文本事件及名称或解码文本，深度从零开始，文本使用所属元素深度。支持引号属性、注释、CDATA、数字及五个预定义实体，拒绝重复属性和 DTD。忽略处理指令，不解析命名空间，不严格验证非 ASCII 名称字符和声明。使用整篇缓冲，不提供流式回调。
-- [独立判据及枚举](model.k) 生成 168 个观察值，期望为真的有 54 个，为假的有 114 个。
+- [独立判据及枚举](model.k) 生成 169 个观察值，期望为真的有 55 个，为假的有 114 个。
 - 输入边界为外层深度 0–5、预算 0–6、正常和错配闭合、空标签与转义文本交叉。逐事件检查类型、顺序、深度、载荷边界和失败保留。另测 XML 声明、重复属性偏移、CDATA、非法字符、空文档与重放。
-- 契约文件 SHA-256 为 `bb7db6291bb0311dea479ad5433d68567a8a990521e26dc5d7176918112df8de`。
+- 契约文件 SHA-256 为 `425f122d5e3ec6862036050bbb3c80509541a0f587c19b6bdb67f2f95ced92ac`。
 
 ## 结果
 
 ```text
-states: 335 generated, 168 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=167 Evaluate=167
-VERDICT: PASS
 states: 337 generated, 169 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=168 Evaluate=168
+VERDICT: PASS
+states: 339 generated, 170 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=169 Evaluate=169
 VERDICT: PASS
 ```
 
